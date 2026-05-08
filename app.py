@@ -115,7 +115,18 @@ if not st.session_state.setup_complete:
         f"{st.session_state['position']} at {st.session_state['company']}"
     )
 
-    st.button("Start Interview", on_click=complete_setup)
+    name_valid = st.session_state["name"].strip() != ""
+    experience_valid = st.session_state["experience"].strip() != ""
+    skills_valid = st.session_state["skills"].strip() != ""
+
+    if st.button("Start Interview"):
+
+        if name_valid and experience_valid and skills_valid:
+            complete_setup()
+            st.rerun()
+
+        else:
+            st.error("Please fill all input fields.")
 
 
 if st.session_state.setup_complete and not st.session_state.feedback_shown and not st.session_state.chat_complete :
